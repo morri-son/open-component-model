@@ -1,6 +1,6 @@
 ---
 title: "Pack: Create Your Software Delivery"
-description: "How OCM packing turns scattered build artifacts into a named, versioned, verifiable unit — the foundation for signing, transport, and deployment."
+description: "How OCM packing turns scattered build artifacts into a named, versioned, verifiable unit, the foundation for signing, transport, and deployment."
 icon: "📦"
 weight: 3
 toc: true
@@ -14,7 +14,7 @@ You build a service. The result is a container image in one registry, a Helm cha
 
 OCM calls the unit of delivery a **component version**: a named, versioned collection of everything needed to deliver one piece of software.
 
-A component version holds **resources** — the actual deliverables:
+A component version holds **resources**, the actual deliverables:
 
 - Container images
 - Helm charts
@@ -22,7 +22,7 @@ A component version holds **resources** — the actual deliverables:
 - Binaries and archives
 - Documentation
 
-Each resource carries an **access specification** that says where and how to retrieve it. The whole thing is described in a **component descriptor** — a YAML document that serves as the manifest for the component version.
+Each resource carries an **access specification** that says where and how to retrieve it. The whole thing is described in a **component descriptor**, a YAML document that serves as the manifest for the component version.
 
 This descriptor is the foundation. Signing, transport, and deployment all operate on it.
 
@@ -34,13 +34,13 @@ A packed component version is a **Software Bill of Delivery (SBoD)**: a complete
 
 ## A Product Is a Graph of Components
 
-Components can reference other components. A product made of a frontend, a backend, and an operator becomes a component graph. The root component references the others; they can reference shared libraries in turn.
+Components can reference other components. A product made of a frontend, a backend, and an operator becomes a component graph. The root component references the others, and they can reference shared libraries in turn.
 
 When you transfer or deploy the product, the entire graph moves as a unit. No manual coordination of which sub-service belongs at which version.
 
 ## How to Create a Component Version
 
-You write a **component constructor** file — a short YAML that lists your artifacts and how to include them. The OCM CLI reads it and builds a component version into an OCI registry or a [CTF archive]({{< relref "docs/concepts/transfer-concept.md#common-transport-format-ctf" >}}).
+You write a **component constructor** file, a short YAML that lists your artifacts and how to include them. The OCM CLI reads it and builds a component version into an OCI registry or a [CTF archive]({{< relref "docs/concepts/transfer-concept.md#common-transport-format-ctf" >}}).
 
 ```yaml
 # component-constructor.yaml
@@ -83,13 +83,13 @@ Each resource keeps its identity regardless of where it ends up. Move a componen
 
 **Hands-on:**
 
-- [Create a Component Version]({{< relref "docs/getting-started/create-component-version.md" >}}) — build a component version with the OCM CLI, step by step
+- [Create a Component Version]({{< relref "docs/getting-started/create-component-version.md" >}}): build a component version with the OCM CLI, step by step
 
 **Concepts:**
 
-- [Component Identity]({{< relref "docs/concepts/component-identity.md" >}}) — naming rules, versioning, and the coordinate system
-- [The OCM Core Model]({{< relref "docs/overview/core-model.md" >}}) — components, descriptors, and resources explained
+- [Component Identity]({{< relref "docs/concepts/component-identity.md" >}}): naming rules, versioning, and the coordinate system
+- [The OCM Core Model]({{< relref "docs/overview/core-model.md" >}}): components, descriptors, and resources explained
 
 **Pack your software:**
 
-- [Pack Guides]({{< relref "docs/guides/pack/_index.md" >}}) — OCI images, Helm charts, SBOMs, Git repositories, multi-component products
+- [Pack Guides]({{< relref "docs/guides/pack/_index.md" >}}): OCI images, Helm charts, SBOMs, Git repositories, multi-component products

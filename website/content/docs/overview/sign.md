@@ -1,6 +1,6 @@
 ---
 title: "Sign: Prove Your Software Is Trustworthy"
-description: "How OCM signing creates an end-to-end trust chain from source to deployment — one signature that covers everything and stays valid across any boundary."
+description: "How OCM signing creates an end-to-end trust chain from source to deployment, one signature that covers everything and stays valid across any boundary."
 icon: "🔏"
 weight: 4
 toc: true
@@ -14,9 +14,9 @@ Signing answers that question with a cryptographic guarantee.
 
 ## What OCM Signing Does
 
-OCM signs the **component descriptor** — the manifest that describes your component's contents. The descriptor records a cryptographic digest of every artifact. So when you sign the descriptor, you sign the whole delivery in one operation.
+OCM signs the **component descriptor**, the manifest that describes your component's contents. The descriptor records a cryptographic digest of every artifact. So when you sign the descriptor, you sign the whole delivery in one operation.
 
-One key property: **signatures are location-independent**. What gets signed is what your artifacts *contain*, not where they're stored. When a component is transferred to a different registry — or moved across an air gap — the access coordinates in the descriptor change, but the content digests don't. The signature stays valid.
+One key property: **signatures are location-independent**. What gets signed is what your artifacts *contain*, not where they're stored. When a component is transferred to a different registry, or moved across an air gap, the access coordinates in the descriptor change, but the content digests don't. The signature stays valid.
 
 You sign once. Recipients verify anywhere.
 
@@ -24,9 +24,9 @@ You sign once. Recipients verify anywhere.
 
 When you sign a component that references other components, OCM embeds digests of those referenced components into the descriptor before signing. The signature then covers the full dependency graph.
 
-Verifying the root component automatically verifies everything it depends on. If a referenced component is swapped or modified, verification fails — even if the root component itself is untouched.
+Verifying the root component automatically verifies everything it depends on. If a referenced component is swapped or modified, verification fails, even if the root component itself is untouched.
 
-## Sign → Transfer → Verify
+## Sign - Transfer - Verify
 
 ```text
 Build environment           Transport           Target environment
@@ -39,16 +39,16 @@ Signature embedded                       Valid: trusted
 in component descriptor                  Invalid: rejected
 ```
 
-Signatures are part of the component descriptor. They travel with the component through every transfer step. The public key stays with the recipient, separately from the component content — there is no key distribution problem tied to the transport.
+Signatures are part of the component descriptor. They travel with the component through every transfer step. The public key stays with the recipient, separately from the component content. There is no key distribution problem tied to the transport.
 
 ## Supported Methods
 
 | Method | Key management | When to use |
 | --- | --- | --- |
-| **RSA** (default) | Private/public key pair | Standard CI signing; consumer verifies with the public key |
-| **PEM certificate chain** | X.509 chain embedded in signature | Consumer trusts a root CA; no separate key distribution |
+| **RSA** (default) | Private/public key pair | Standard CI signing, the consumer verifies with the public key |
+| **PEM certificate chain** | X.509 chain embedded in signature | Consumer trusts a root CA, no separate key distribution |
 | **GPG** | OpenPGP keys | Teams already using GPG |
-| **Sigstore (keyless)** | No long-lived keys | OIDC identity bound to signature; Fulcio-issued certificate |
+| **Sigstore (keyless)** | No long-lived keys | OIDC identity bound to signature, Fulcio-issued certificate |
 
 ## Multiple Signatures
 
@@ -58,22 +58,22 @@ Verification checks the signatures you specify. If any named signature fails, th
 
 ## In the Lifecycle
 
-Signing sits between packing and transport. Pack first — the signature covers everything the packing step recorded. The signed component descriptor then travels intact through every transfer, unchanged.
+Signing sits between packing and transport. Pack first. The signature covers everything the packing step recorded. The signed component descriptor then travels intact through every transfer, unchanged.
 
 For regulated industries, this creates a verifiable record: who signed what and exactly what it contained.
 
 ## Go Deeper
 
-**Hands-on — pick the method that matches your keys:**
+**Hands-on - pick the method that matches your keys:**
 
-- [Sign with Plain RSA]({{< relref "docs/guides/sign/sign-with-plain-rsa.md" >}}) — the default; a key pair
-- [Sign with a PEM Certificate Chain]({{< relref "docs/guides/sign/sign-with-pem-certificate-chain.md" >}}) — X.509 with an embedded chain
-- [Sign with Sigstore (Keyless)]({{< relref "docs/guides/sign/sign-with-sigstore.md" >}}) — no key management; OIDC identity
+- [Sign with Plain RSA]({{< relref "docs/guides/sign/sign-with-plain-rsa.md" >}}): the default, a key pair
+- [Sign with a PEM Certificate Chain]({{< relref "docs/guides/sign/sign-with-pem-certificate-chain.md" >}}): X.509 with an embedded chain
+- [Sign with Sigstore (Keyless)]({{< relref "docs/guides/sign/sign-with-sigstore.md" >}}): no key management, OIDC identity
 
 **Concepts:**
 
-- [Signing and Verification]({{< relref "docs/concepts/signing-and-verification-concept.md" >}}) — normalization, digest algorithms, recursive references, encoding policies
+- [Signing and Verification]({{< relref "docs/concepts/signing-and-verification-concept.md" >}}): normalization, digest algorithms, recursive references, encoding policies
 
 **All signing methods:**
 
-- [Sign Guides]({{< relref "docs/guides/sign/_index.md" >}}) — RSA, PEM certificate chains, GPG, Sigstore
+- [Sign Guides]({{< relref "docs/guides/sign/_index.md" >}}): RSA, PEM certificate chains, GPG, Sigstore
