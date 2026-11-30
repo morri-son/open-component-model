@@ -26,8 +26,13 @@ The descriptor is the verifiable record: digests, storage locations, optional si
 
 ```mermaid
 flowchart LR
-    C[/"component-constructor.yaml\n(you write this)"/] -->|"ocm add cv"| D[/"component descriptor\n(OCM writes this)"/]
-    D --> R[("Component Version\nRepository")]
+    C["Component Constructor"] --> R{"each resource"}
+    R -->|"input"| I["read + store\nas local blob"]
+    R -->|"access"| A["keep reference\nas given"]
+    I --> D["compute digest"]
+    A --> D
+    D --> CD["Component Descriptor"]
+    CD --> Repo[("Component Version\nRepository")]
 ```
 
 `ocm add cv` reads the constructor, processes each resource, and writes the descriptor into a component version repository (a CTF archive or an OCI registry).
