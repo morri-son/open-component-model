@@ -2,7 +2,7 @@
 title: "Benefits of OCM"
 description: "Discover how OCM brings visibility, security, and adaptability to your software delivery pipeline across heterogeneous infrastructure targets."
 icon: "✨"
-weight: 2
+weight: 60
 toc: true
 ---
 

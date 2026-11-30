@@ -2,7 +2,7 @@
 title: "Deploy: Run Your Software, Anywhere"
 description: "How OCM controllers automate verifiable, self-contained deployments to Kubernetes, including day-2 operations in sovereign and air-gapped environments."
 icon: "🚀"
-weight: 6
+weight: 50
 toc: true
 ---
 

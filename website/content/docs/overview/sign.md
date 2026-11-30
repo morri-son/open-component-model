@@ -2,7 +2,7 @@
 title: "Sign: Prove Your Software Is Trustworthy"
 description: "How OCM signing creates an end-to-end trust chain from source to deployment, one signature that covers everything and stays valid across any boundary."
 icon: "🔏"
-weight: 4
+weight: 30
 toc: true
 ---
 

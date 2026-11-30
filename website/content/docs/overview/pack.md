@@ -2,7 +2,7 @@
 title: "Pack: Create Your Software Delivery"
 description: "How OCM packing turns scattered build artifacts into a named, versioned, verifiable unit, the foundation for signing, transport, and deployment."
 icon: "📦"
-weight: 3
+weight: 20
 toc: true
 ---
 

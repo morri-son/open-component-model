@@ -3,7 +3,7 @@ title: "How OCM Works"
 description: >
   An introduction to the Open Component Model — how it packages, secures,
   transports, and deploys software across any boundary.
-weight: 1
+weight: 10
 ---
 
 Modern software doesn't just run — it travels. From a developer's laptop to a CI pipeline,
@@ -36,6 +36,8 @@ so that the rest of the pipeline knows exactly what it's working with.
 Components can [reference other components]({{< relref "component-identity.md" >}}), so a product made of multiple services
 becomes a graph that travels as one unit.
 
+[Read more about packing]({{< relref "pack.md" >}}).
+
 ## Sign
 
 OCM signs the **component descriptor**, not individual files. Since the descriptor contains cryptographic digests of every artifact,
@@ -47,6 +49,8 @@ Read more about [how signing works]({{< relref "signing-and-verification-concept
 
 This creates a **Software Bill of Delivery** (SBoD): a signed, verifiable record of exactly what was shipped.
 For regulated industries that demand proof of what's running in production, this is essential.
+
+[Read more about signing]({{< relref "sign.md" >}}).
 
 ## Transport
 
@@ -65,6 +69,8 @@ The three basic patterns:
 
 At every step, signatures and metadata travel with the content. Nothing is lost, nothing needs to be re-signed.
 
+[Read more about transport]({{< relref "transport.md" >}}).
+
 ## Deploy
 
 Once your component arrives, [OCM controllers]({{< relref "ocm-controllers.md" >}}) take over on Kubernetes.
@@ -73,6 +79,8 @@ and reconcile the desired state in the cluster.
 
 But deployment isn't a one-time event. The same Pack → Sign → Transport → Deploy cycle handles **day-2 operations**
 — upgrades, config changes, migrations — entirely within the target's sovereign boundary. No callback to the source required.
+
+[Read more about deployment]({{< relref "deploy.md" >}}).
 
 {{< callout title="Secure Delivery for Sovereign Clouds" >}}
 "Sovereign" means more than air-gapped. It means the target environment can receive, verify, deploy, and **upgrade** software completely on its own.

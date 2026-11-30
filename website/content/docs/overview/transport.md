@@ -2,7 +2,7 @@
 title: "Transport: Move Software Across Any Boundary"
 description: "How OCM moves component versions between registries, organizations, and air-gapped environments, with identity, signatures, and metadata intact."
 icon: "🚚"
-weight: 5
+weight: 40
 toc: true
 ---
 
