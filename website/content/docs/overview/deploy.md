@@ -14,25 +14,13 @@ The component version carries everything its lifecycle needs. The controllers ha
 
 ## OCM Controllers: Kubernetes-Native Delivery
 
-In a Kubernetes cluster, the **OCM controllers** automate component delivery. They are four custom resources that form a reconciliation chain:
+The OCM deployment story is built on Kubernetes. The **OCM controllers** are a set of custom resources that form a reconciliation chain: a **Repository** validates that the registry is reachable, a **Component** resolves and verifies the right version, a **Resource** fetches the specific artifact, and a **Deployer** applies it to the cluster. Each step becomes `Ready` before the next one starts. If verification fails at any point, the chain stops. Nothing broken gets applied.
 
-```text
-Repository -> Component -> Resource -> Deployer
-```
-
-Each resource becomes `Ready` before the next one proceeds. If anything fails at any step, the chain stops. Nothing broken gets applied to the cluster.
-
-**Repository** verifies that the OCM registry is reachable.
-
-**Component** resolves the component version that matches your semver constraint, and verifies its descriptor and signatures. The resolved version and digest are published in the Component status for downstream objects.
-
-**Resource** selects a specific artifact from the resolved component version. It fetches the descriptor, access information, digest, type, and publishes the actual location for deployment tools to consume.
-
-**Deployer / NamespacedDeployer** downloads the artifact and applies its Kubernetes manifests to the cluster, managing the full lifecycle: create on first apply, update on change, prune resources that are removed from the manifest.
+You declare what you want, and the controllers converge toward it. No deployment scripts, no manual version tracking.
 
 ## Continuous Reconciliation
 
-The Component controller continuously watches the registry for new versions matching your constraint. When a new version appears, the chain reconciles automatically.
+The Component controller watches the registry for new versions matching your constraint. When a new version appears, the chain reconciles automatically.
 
 You declare a constraint like `>=1.0.0 <2.0.0` and the controller handles the rest: resolving, verifying, updating. No manual deployment triggers.
 
@@ -53,15 +41,15 @@ This closes the trust chain end to end: sign at build time in your CI environmen
 
 ## Day-2 Operations Inside the Sovereign Boundary
 
-After transport into an air-gapped environment, the component version is in the local registry. The controllers detect it, verify its signature, and reconcile it into the cluster. No manual trigger, no connection back to the source.
+After transport into the target environment, the controllers handle the rest autonomously. They detect the new component version in the local registry, verify its signature, and reconcile it into the cluster. No manual trigger, no connection back to the source needed.
 
-For non-air-gapped environments, the **Replication** controller automates this further: it watches a source Component and mirrors matching versions into a target registry whenever the resolved version changes. Use it to automate promotion between registries or to keep a downstream registry in sync without manual transfers.
+This covers the full lifecycle: initial deployment, upgrades, config changes, and rollbacks. The same mechanism works whether your environment is air-gapped or connected. For connected environments, the **Replication** controller can mirror new versions from an upstream registry into a local one automatically, so the Component controller always has fresh versions to reconcile.
 
 ## Localization
 
-Helm charts and Kubernetes manifests often embed registry addresses from the original build environment. After transport, those addresses point to a registry the air-gapped cluster cannot reach.
+Helm charts and Kubernetes manifests often embed registry addresses from the build environment. The OCM Resource controller resolves the actual current location of each artifact from the component descriptor and publishes it in its `status`. Flux, kro, and Argo CD consume that resolved reference, not the stale address baked into the manifest.
 
-Localization solves this at deploy time. The Resource controller resolves the artifact's current location from the component descriptor and publishes it in its `status`. Flux, kro, and Argo CD consume that resolved reference, not the stale address baked into the manifest.
+The deployment layer adapts to the local environment. The transferred artifacts stay untouched.
 
 ## Go Deeper
 

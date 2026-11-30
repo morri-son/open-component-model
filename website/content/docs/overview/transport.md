@@ -12,7 +12,7 @@ Your software needs to travel. From a build registry to a staging registry. From
 
 At every hop, the same question: did everything arrive? Did anything change?
 
-OCM's transport step is the answer. It moves component versions between repositories, OCI registries, local archives, air-gapped environments, without losing anything that was packed or signed.
+OCM's transport step is the answer. It moves component versions between OCI registries and CTF archives, without losing anything that was packed or signed.
 
 ## Identity and Location Are Separate
 
@@ -20,7 +20,7 @@ This is the design decision that makes cross-boundary transport work.
 
 A component version has a fixed identity, a name and version that never changes. But where the artifacts are *stored* can change freely. The component descriptor records what artifacts contain (via content digests), not where they're kept. After transfer, the access references update to point at the new location. The digests stay the same.
 
-This is why signatures survive transfer. What gets signed is content identity, not storage location.
+Signatures are stored in the component descriptor, so they travel with it. The same public key verifies the component wherever it ends up, even after crossing multiple boundaries. If the descriptor was modified in transit, or a resource no longer matches its recorded digest, verification fails.
 
 ## Transfer Patterns
 
@@ -55,23 +55,17 @@ ocm transfer cv --recursive \
 
 A CTF archive is a fully functional OCM repository. You can inspect component versions, verify signatures, and download resources directly from it, without importing into a registry first.
 
-## Signatures Travel Intact
-
-Signatures are stored inside the component descriptor. When the descriptor is transferred, the signatures come with it. After import into the target registry, verification uses the same public key and succeeds, even if the component has crossed multiple boundaries.
-
-If the component descriptor was modified in transit, or a resource's content no longer matches its recorded digest, verification at the destination fails.
-
 ## Resources: By Reference or By Value
 
-By default, `ocm transfer cv` copies **local blobs** (resources embedded in the component during packing) by value. Resources that are external references, like an OCI image at its original registry address, stay at their original location unless you add a local blob uploader configuration.
+By default, `ocm transfer cv` copies **local blobs** (resources embedded in the component during packing) by value. Resources that are external references, like an OCI image at its original registry address, stay at their original location.
 
-For air-gapped scenarios, the local blob uploader configuration tells transfer to pull external resources and embed them in the target. The result is a fully self-contained copy: the target environment needs no network access to the original registries.
+For air-gapped scenarios you need a self-contained copy. A local blob uploader, configured as a short entry in your `.ocmconfig`, tells transfer to pull all external resources into the target as well. See [Transfer Across an Air Gap]({{< relref "docs/guides/transfer/air-gap-transfer.md" >}}) for the exact configuration.
 
-## Localization
+## What Transfer Intentionally Does Not Do
 
-After transfer, the component descriptor points to the new storage locations. But deployment manifests embedded inside a Helm chart may still reference the old registry addresses. OCM can't rewrite them without breaking their content digests.
+Transfer copies artifacts byte-for-byte to preserve their digests. It does not rewrite deployment manifests embedded inside a Helm chart or Kubernetes manifest, even if those manifests reference the original registry addresses.
 
-[Localization]({{< relref "docs/concepts/transfer-concept.md#localization" >}}) handles this at deploy time. The OCM controller reads the actual artifact locations from the component descriptor and publishes them for Flux, kro, and other deployment tools, bypassing any stale addresses baked into the manifests.
+That rewriting happens at deploy time, not transfer time. The OCM controller resolves actual artifact locations from the component descriptor at the point of deployment. This keeps the integrity of transferred artifacts intact while letting the deployment layer adapt to the local environment.
 
 ## Go Deeper
 

@@ -20,6 +20,8 @@ One key property: **signatures are location-independent**. What gets signed is w
 
 You sign once. Recipients verify anywhere.
 
+A component version can carry multiple signatures from different parties. Build signing and release signing can use separate keys. Cross-organizational chains can stack approvals.
+
 ## The Trust Chain Covers Dependencies Too
 
 When you sign a component that references other components, OCM embeds digests of those referenced components into the descriptor before signing. The signature then covers the full dependency graph.
@@ -39,28 +41,18 @@ Signature embedded                       Valid: trusted
 in component descriptor                  Invalid: rejected
 ```
 
-Signatures are part of the component descriptor. They travel with the component through every transfer step. The public key stays with the recipient, separately from the component content. There is no key distribution problem tied to the transport.
+Signatures travel inside the component descriptor. The public key stays with the recipient, separately from the component. There is no key distribution problem tied to the transport.
 
-## Supported Methods
+## How to Sign
 
-| Method | Key management | When to use |
-| --- | --- | --- |
-| **RSA** (default) | Private/public key pair | Standard CI signing, the consumer verifies with the public key |
-| **PEM certificate chain** | X.509 chain embedded in signature | Consumer trusts a root CA, no separate key distribution |
-| **GPG** | OpenPGP keys | Teams already using GPG |
-| **Sigstore (keyless)** | No long-lived keys | OIDC identity bound to signature, Fulcio-issued certificate |
+```bash
+ocm sign cv \
+  --signature my-sig \
+  --private-key signing.key \
+  ghcr.io/acme//acme.org/webshop:1.0.0
+```
 
-## Multiple Signatures
-
-A component version can carry more than one signature. Build signing and release signing can be separate operations, using different keys, different algorithms, and different names. Cross-organizational delivery chains can stack signatures from multiple parties.
-
-Verification checks the signatures you specify. If any named signature fails, the component is rejected.
-
-## In the Lifecycle
-
-Signing sits between packing and transport. Pack first. The signature covers everything the packing step recorded. The signed component descriptor then travels intact through every transfer, unchanged.
-
-For regulated industries, this creates a verifiable record: who signed what and exactly what it contained.
+OCM supports RSA (default), PEM certificate chains, GPG, and keyless Sigstore. For regulated industries, the signed descriptor is a verifiable record of who signed what and exactly what it contained. See the [Sign Guides]({{< relref "docs/guides/sign/_index.md" >}}) for the method that fits your setup.
 
 ## Go Deeper
 
