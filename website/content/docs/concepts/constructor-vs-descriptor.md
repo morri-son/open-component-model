@@ -10,8 +10,6 @@ A **component descriptor** is the component version — a YAML document that rec
 
 The two look similar. They are not the same thing. The constructor uses the author's vocabulary: local file paths, registry references, content you want embedded. When you write it, the content digests do not exist yet — OCM computes them during construction. The descriptor is what OCM produces from that: content digests, resolved storage locations, optional signatures.
 
-## Two Formats, One Pipeline
-
 ```mermaid
 flowchart LR
     C["Component Constructor"] --> R{"each resource"}
@@ -22,9 +20,6 @@ flowchart LR
     D --> CD["Component Descriptor"]
     CD --> Repo[("Component Version\nRepository")]
 ```
-
-`ocm add cv` reads the constructor, processes each resource, and writes the descriptor into a component version repository (a CTF archive or an OCI registry).
-The constructor stays in your source tree; the descriptor lives in the repository.
 
 ## The Constructor
 
