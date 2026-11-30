@@ -8,7 +8,7 @@ hasMermaid: true
 
 A **component descriptor** is the component version — a YAML document that records what it contains, where each artifact lives, and how to verify it. You do not write it by hand. You write a **component constructor**, and `ocm add cv` builds the descriptor from it.
 
-The two look similar. They are not the same thing. The constructor uses the author's vocabulary: local file paths, registry references, content you want embedded. The descriptor is what OCM produces from that: content digests, resolved storage locations, optional signatures.
+The two look similar. They are not the same thing. The constructor uses the author's vocabulary: local file paths, registry references, content you want embedded. When you write it, the content digests do not exist yet — OCM computes them during construction. The descriptor is what OCM produces from that: content digests, resolved storage locations, optional signatures.
 
 ## Two Formats, One Pipeline
 
