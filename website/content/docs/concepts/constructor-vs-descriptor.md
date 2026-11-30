@@ -6,21 +6,9 @@ toc: true
 hasMermaid: true
 ---
 
-You write a **component constructor** to build a component version.
-OCM stores a **component descriptor**.
-They serve opposite ends of a process.
+A **component descriptor** is the component version — a YAML document that records what it contains, where each artifact lives, and how to verify it. You do not write it by hand. You write a **component constructor**, and `ocm add cv` builds the descriptor from it.
 
-## The Problem They Solve
-
-When you assemble a software release you have local files, Helm charts, container images in various registries.
-You do not know the SHA-256 of a local file until you have read it.
-You cannot know what blob path OCM will assign.
-You should not have to compute content digests by hand.
-
-The deployer has the opposite problem: they need to know exactly what they are running and where to get it.
-
-The constructor uses the author's vocabulary: local paths, registry references, content to embed.
-The descriptor is the verifiable record: digests, storage locations, optional signatures.
+The two look similar. They are not the same thing. The constructor uses the author's vocabulary: local file paths, registry references, content you want embedded. The descriptor is what OCM produces from that: content digests, resolved storage locations, optional signatures.
 
 ## Two Formats, One Pipeline
 
