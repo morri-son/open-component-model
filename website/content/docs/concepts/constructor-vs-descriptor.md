@@ -6,9 +6,9 @@ toc: true
 hasMermaid: true
 ---
 
-A **component descriptor** is the component version — a YAML document that records what it contains, where each artifact lives, and how to verify it. You do not write it by hand. You write a **component constructor**, and `ocm add cv` builds the descriptor from it.
+A **component descriptor** represents a component version. A YAML document that records what it contains, where each artifact lives, and how to verify it. You do not write it by hand. You write a **component constructor**, and `ocm add cv` builds the descriptor from it.
 
-The two look similar. They are not the same thing. The constructor uses the author's vocabulary: local file paths, registry references, content you want embedded. When you write it, the content digests do not exist yet — OCM computes them during construction. The descriptor is what OCM produces from that: content digests, resolved storage locations, optional signatures.
+The two look similar, but are not the same thing. The constructor uses the author's vocabulary: local file paths, registry references, content you want embedded. When you write it, the content digests do not exist yet. OCM computes them during construction. The descriptor is what OCM produces from that: content digests, resolved storage locations, optional signatures.
 
 ```mermaid
 flowchart LR
@@ -25,7 +25,7 @@ flowchart LR
 
 A constructor resource carries either `input` or `access`.
 
-**`input`** — here is the content; embed it in the component version:
+**`input`** - here is the local content, embed it in the component version:
 
 ```yaml
 resources:
@@ -36,7 +36,7 @@ resources:
       path: ./deploy/config.yaml
 ```
 
-**`access`** — the content already exists somewhere; record a reference:
+**`access`** - the content already exists somewhere else, record a reference:
 
 ```yaml
 resources:
@@ -45,7 +45,7 @@ resources:
     version: 1.0.0
     access:
       type: OCIImage/v1
-      imageReference: ghcr.io/acme/backend:v1.0.0
+      imageReference: ghcr.io/acme/backend:1.0.0
 ```
 
 ## Construction
@@ -53,7 +53,7 @@ resources:
 For each **`input`** resource, `ocm add cv`:
 
 1. Reads the content from the path or type the input points to.
-2. Stores it as a local blob in the target repository.
+2. Stores it as a local blob in a local CTF.
 3. Records a `LocalBlob/v1` access pointing to that blob.
 4. Computes the content digest and records it.
 
@@ -63,10 +63,10 @@ For each **`access`** resource, `ocm add cv`:
 2. Computes the content digest when it supports that access type.
    For unsupported types, the resource is recorded without a digest and a warning is logged.
    See [Reference: Input and Access Types]({{< relref "docs/reference/input-and-access-types.md" >}}) for which access types support digest computation.
-   **A component version with resources that have no digest cannot be signed** — `ocm sign` will fail on those resources.
+   **A component version with resources that have no digest cannot be signed** - `ocm sign` will fail on those resources.
 
 A `digest` field in the constructor is optional.
-When you set one and OCM can compute the digest, construction checks the two and fails on a mismatch — the digest works as a content guard: construction will refuse anything that doesn't match.
+When you set one and OCM can compute the digest, construction checks the two and fails on a mismatch. The digest works as a content guard: construction will refuse anything that doesn't match.
 
 ## The Descriptor
 
@@ -89,13 +89,11 @@ resources:
       value: 70a2577d7b649574cbbba99a2f2ebdf27904a4abf80c9729923ee67ea8d2d9d8
 ```
 
-The descriptor adds three fields not present in the constructor:
+Three fields are always set in the descriptor; in the constructor they are all optional and construction fills them in:
 
-- **`relation`**: `local` (content lives in the component version) or `external` (content lives outside it).
-  `local` for `input` resources, `external` for `access` resources.
-- **`version`**: required in the descriptor.
-  Defaults to the component version for `input` resources; the constructor requires you to set it on each `access` resource.
-- **`digest`**: the content hash, computed and recorded by `ocm add cv`.
+- **`relation`**: `local` (content lives in the component version) or `external` (content lives outside it). You can set it in the constructor; if you leave it out, construction defaults to `local` for `input` resources and `external` for `access` resources.
+- **`version`**: the resource version. You can set it in the constructor; if you leave it out, it defaults to the component version — for both `input` and `access` resources.
+- **`digest`**: the content hash, computed by `ocm add cv`. In the constructor it is an optional pin: set it and construction fails if the computed digest does not match.
 
 The descriptor also carries `signatures`, added after construction.
 
