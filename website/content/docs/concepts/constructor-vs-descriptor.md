@@ -100,7 +100,7 @@ The descriptor also carries `signatures`, added when you run `ocm sign cv`.
 
 ## Why Signatures Survive Transfer
 
-Signing covers the descriptor with location fields stripped out: resource `digest` values are included, `access` fields are not.
+`ocm sign cv` hashes a normalised form of the descriptor. That normalisation excludes `access` fields — it covers what resources *contain* (their `digest` values), not where they are stored.
 
 `access` is a storage location. `ocm transfer` rewrites it.
 `digest` reflects the content, not the location, so it stays the same after transfer.
