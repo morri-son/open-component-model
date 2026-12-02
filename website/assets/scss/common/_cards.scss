@@ -97,9 +97,14 @@
 .ocm-card-grid--action .ocm-card,
 .ocm-card--benefit {
   border-color: transparent;
+}
+
+/* Benefit cards are static — no hover interaction */
+.ocm-card--benefit {
   cursor: default;
   pointer-events: none;
 }
+
 .ocm-card-grid--action .ocm-card:hover,
 .ocm-card--benefit:hover {
   border-color: transparent;
