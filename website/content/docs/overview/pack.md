@@ -73,9 +73,9 @@ When you transfer or deploy the product, the entire graph moves as a unit. No ma
 
 The component descriptor is what makes the rest of the pipeline work:
 
-- **Signing** can cover every artifact with one operation because their digests are recorded in the descriptor.
-- **Transport** knows exactly what to copy and can verify that nothing was missed.
-- **Deployment** knows what to fetch, where to find it, and what digest to expect.
+- [**Signing**]({{< relref "sign.md" >}}) can cover every artifact with one operation because their digests are recorded in the descriptor.
+- [**Transport**]({{< relref "transport.md" >}}) knows exactly what to copy and can verify that nothing was missed.
+- [**Deployment**]({{< relref "deploy.md" >}}) knows what to fetch, where to find it, and what digest to expect.
 
 ## Go Deeper
 
