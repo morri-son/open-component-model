@@ -1,9 +1,10 @@
 ---
 title: "Sign: Prove Your Software Is Trustworthy"
-description: "How OCM signing creates an end-to-end trust chain from source to deployment, one signature that covers everything and stays valid across any boundary."
+description: "How OCM signing creates an end-to-end trust chain from source to deployment."
 icon: "🔏"
 weight: 30
 toc: true
+hasMermaid: true
 ---
 
 Your component version is packed. It's ready to leave your build environment.
@@ -30,15 +31,21 @@ Verifying the root component automatically verifies everything it depends on. If
 
 ## Sign - Transfer - Verify
 
-```text
-Build environment           Transport           Target environment
-─────────────────           ─────────           ──────────────────
-Pack component version
-  ↓
-Sign with private key  →  descriptor   →  Verify with public key
-  ↓                        + signature       ↓
-Signature embedded                       Valid: trusted
-in component descriptor                  Invalid: rejected
+```mermaid
+flowchart LR
+    subgraph build ["Build environment"]
+        direction TB
+        A[Pack component version] --> B[Sign with private key]
+        B --> C["Signature embedded\nin descriptor"]
+    end
+
+    C -- "descriptor + signature" --> D
+
+    subgraph target ["Target environment"]
+        direction TB
+        D[Verify with public key] -->|valid| E["✓ Trusted"]
+        D -->|invalid| F["✗ Rejected"]
+    end
 ```
 
 Signatures travel inside the component descriptor. The public key stays with the recipient, separately from the component. There is no key distribution problem tied to the transport.
