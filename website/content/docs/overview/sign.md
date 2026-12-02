@@ -39,7 +39,7 @@ flowchart LR
         B --> C["Signature embedded\nin descriptor"]
     end
 
-    C -- "descriptor + signature" --> D
+    C -- "Transfer" --> D
 
     subgraph target ["Target environment"]
         direction TB
