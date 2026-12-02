@@ -100,8 +100,6 @@ The descriptor also carries `signatures`, added when you run `ocm sign cv`.
 
 ## Why Signatures Survive Transfer
 
-This split is why signatures survive transfer.
-
 Signing covers the descriptor with location fields stripped out: resource `digest` values are included, `access` fields are not.
 
 `access` is a storage location. `ocm transfer` rewrites it.
