@@ -97,6 +97,8 @@
 .ocm-card-grid--action .ocm-card,
 .ocm-card--benefit {
   border-color: transparent;
+  cursor: default;
+  pointer-events: none;
 }
 .ocm-card-grid--action .ocm-card:hover,
 .ocm-card--benefit:hover {
