@@ -31,6 +31,7 @@ A constructor resource carries either `input` or `access`.
 resources:
   - name: config
     type: blob
+    version: 1.0.0
     input:
       type: File/v1
       path: ./deploy/config.yaml
@@ -92,10 +93,10 @@ resources:
 Three fields are always set in the descriptor; in the constructor they are all optional and construction fills them in:
 
 - **`relation`**: `local` (content lives in the component version) or `external` (content lives outside it). You can set it in the constructor; if you leave it out, construction defaults to `local` for `input` resources and `external` for `access` resources.
-- **`version`**: the resource version. You can set it in the constructor; if you leave it out, it defaults to the component version — for both `input` and `access` resources.
+- **`version`**: the resource version. You can set it in the constructor. If you leave it out, it defaults to the component version for both `input` and `access` resources.
 - **`digest`**: the content hash, computed by `ocm add cv`. In the constructor it is an optional pin: set it and construction fails if the computed digest does not match.
 
-The descriptor also carries `signatures`, added after construction.
+The descriptor also carries `signatures`, added when you run `ocm sign cv`.
 
 ## Why Signatures Survive Transfer
 
